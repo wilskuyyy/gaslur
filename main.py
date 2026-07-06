@@ -1,12 +1,11 @@
 import os
 import uvicorn
 from fastapi import FastAPI
-from pydantic import BaseModel
 import joblib
 import warnings
+from pydantic import BaseModel
 
 warnings.filterwarnings("ignore")
-
 app = FastAPI()
 
 # Memuat model
@@ -21,15 +20,12 @@ def prediksi_terjual(menu: MenuBaru):
     data_input = [[menu.harga, menu.rating]]
     hasil_prediksi = model_ai.predict(data_input)
     prediksi_bersih = max(0, int(hasil_prediksi[0]))
-    
     return {
-        "pesan": "Sukses! Prediksi dari Model AI Wildan.",
-        "harga_input": menu.harga,
-        "rating_input": menu.rating,
+        "pesan": "Sukses!",
         "estimasi_terjual_porsi": prediksi_bersih
     }
 
 if __name__ == "__main__":
-    # Mengambil port dari environment Railway, default ke 8000 jika dijalankan lokal
+    # Railway akan memasukkan port ke dalam env 'PORT'
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run("main:app", host="0.0.0.0", port=port)
