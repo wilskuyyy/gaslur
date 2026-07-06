@@ -1,20 +1,24 @@
-# 1. Gunakan OS Linux ringan yang sudah ter-install Python 3.9
-FROM python:3.9-slim
+# 1. Base image (Baris ini HARUS ada di paling atas)
+FROM python:3.11-slim
 
-# 2. Tentukan folder kerja di dalam kontainer
+# 2. Tentukan direktori kerja di dalam kontainer
 WORKDIR /app
 
-# 3. Copy file requirements.txt (yang berisi daftar library) ke dalam kontainer
-COPY requirements.txt .
+# 3. Update OS Linux dan install alat perkakas C/C++ (GCC)
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
 
-# 4. Install semua library (Pandas, Scikit-learn, FastAPI, dll) di dalam kontainer
+# 4. Upgrade pip, setuptools, dan wheel agar bisa membaca metadata modern
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel
+
+# 5. Copy file requirements dan lakukan instalasi
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 5. Copy semua sisa file (main.py, model .joblib) ke dalam kontainer
+# 6. Copy semua sisa file (main.py, model) ke dalam kontainer
 COPY . .
 
-# 6. Buka port 8000 agar bisa diakses dari luar
-EXPOSE 8000
-
-# 7. Perintah wajib untuk menyalakan server saat kontainer dijalankan
+# 7. Perintah wajib untuk menjalankan server FastAPI
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
