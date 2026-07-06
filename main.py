@@ -30,6 +30,6 @@ def prediksi_terjual(menu: MenuBaru):
     }
 
 if __name__ == "__main__":
-    # Mengambil port dari sistem cloud (Railway), default ke 8000
+    # Mengambil port dari environment Railway, default ke 8000 jika dijalankan lokal
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run("main:app", host="0.0.0.0", port=port)
