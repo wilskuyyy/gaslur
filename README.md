@@ -1,6 +1,6 @@
 # 🚀 Culinary Sales Prediction API (FastAPI & Docker)
 
-[![Deploy on Railway](https://railway.app/button.svg)]([LINK_DEPLOYMENT_RAILWAY_KAMU])
+[![Deploy on Railway](https://railway.app/button.svg)]([https://gaslur-production.up.railway.app/docs#/])
 
 API berbasis Machine Learning yang dirancang untuk memprediksi estimasi jumlah porsi penjualan menu kuliner (Boga) berdasarkan variabel harga dan rating menu. Proyek ini dibangun menggunakan **FastAPI**, dibungkus dengan **Docker**, dan dideploy secara *live* di **Railway**.
 
