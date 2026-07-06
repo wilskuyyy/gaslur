@@ -8,7 +8,7 @@ st.title("🍔 AI Culinary Sales Predictor")
 st.write("Masukkan harga dan rating menu restoran untuk memprediksi estimasi porsi yang terjual harian.")
 
 # --- PENTING: Ganti URL di bawah dengan URL Railway kamu ---
-API_URL = "https://culinary-sales-prediction-api-production.up.railway.app/docs"
+API_URL = "https://culinary-sales-prediction-api-production.up.railway.app/prediksi"
 
 # Membuat Form Input UI
 with st.form("form_prediksi"):
